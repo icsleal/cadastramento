@@ -1,0 +1,28 @@
+{% extends "home.html" %}
+{% block title %}Lista de Candidaturas{% endblock %}
+
+{% block content %}
+<h2>📝 Candidaturas</h2>
+<table>
+    <thead>
+        <tr>
+            <th>Candidato</th>
+            <th>Vaga</th>
+            <th>Data</th>
+            <th>Status</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for candidatura in candidaturas %}
+            <tr>
+                <td>{{ candidatura.candidato.nome }}</td>
+                <td>{{ candidatura.vaga.titulo }}</td>
+                <td>{{ candidatura.data }}</td>
+                <td>{{ candidatura.status_candidatura }}</td>
+            </tr>
+        {% empty %}
+            <tr><td colspan="4">Nenhuma candidatura registrada.</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

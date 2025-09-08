@@ -1,0 +1,15 @@
+{% extends "home.html" %}
+
+{% block title %}Nova Vaga{% endblock %}
+
+{% block content %}
+<h2>➕ Cadastrar Nova Vaga</h2>
+
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit" class="btn">Salvar</button>
+</form>
+
+<a href="{% url 'vaga_list' %}" class="btn">⬅ Voltar</a>
+{% endblock %}
