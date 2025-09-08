@@ -13,7 +13,7 @@ def home(request):
 #Listas das vagas
 def vaga_list(request):
     vagas = Vaga.objects.all()
-    return render(request, 'candidaturas/vaga.html', {'vagas': vagas})
+    return render(request, 'vagas.html', {'vagas': vagas})
 
 #Descrição da criação das vagas
 def vaga_create(request):
@@ -29,11 +29,11 @@ def vaga_create(request):
 #Listas de candidatos
 def candidato_list(request):
     candidatos = Candidato.objects.all()
-    return render(request, 'candidaturas/candidato.html', {'candidatos': candidatos})
+    return render(request, 'candidatos.html', {'candidatos': candidatos})
 
 def candidatura_list(request):
     candidaturas = Candidatura.objects.select_related('vaga','candidato').all()
-    return render(request, 'candidaturas/candidatura.html', {'candidaturas': candidaturas})
+    return render(request, 'candidaturas.html', {'candidaturas': candidaturas})
 
 def associar(request):
     if request.method == 'POST':
@@ -49,7 +49,7 @@ def associar(request):
             return redirect('candidaturas:candidatura_list')
     else:
         form = AssociarForm()
-    return render(request, 'candidaturas/associar.html', {'form': form})
+    return render(request, 'associar.html', {'form': form})
 
 def dashboard(request):
     metrics = gerar_metricas()
@@ -67,4 +67,4 @@ def dashboard(request):
         'setor_top': metrics['setor_top'],
         'graf_html': graf_html,
     }
-    return render(request, 'candidaturas/dashboard.html', context)
+    return render(request, 'dashboard.html', context)
