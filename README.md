@@ -98,6 +98,12 @@ Este teste técnico será avaliado com base nos seguintes critérios:
 
 * python manage.py createsuperuser
 
+## Reset
+  * Se você já tinha migrações antigas e o banco foi apagado, pode ser preciso resetar:
+
+  * manage.py migpythonrate --run-syncdb
+  
+
 ## Rodar servidor
 
 * python manage.py runserver
@@ -110,6 +116,12 @@ Este teste técnico será avaliado com base nos seguintes critérios:
 
 * pip show pandas
 * pip show django
+
+## Entrar no http://127.0.0.1:8000/admin/login/?next=/admin/ solicita login e senha
+
+* user name: python
+* email: python@gmail.com
+* senha python123
 
 
 
